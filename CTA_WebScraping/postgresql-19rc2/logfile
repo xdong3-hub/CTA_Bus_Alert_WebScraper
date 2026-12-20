@@ -1,0 +1,44 @@
+2026-12-17 12:22:11.709 CST [72385] LOG:  starting PostgreSQL 15.20 (Homebrew) on aarch64-apple-darwin23.6.0, compiled by Apple clang version 16.0.0 (clang-1600.0.26.4), 64-bit
+2026-12-17 12:22:11.710 CST [72385] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2026-12-17 12:22:11.710 CST [72385] LOG:  listening on IPv6 address "::1", port 5432
+2026-12-17 12:22:11.711 CST [72385] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2026-12-17 12:22:11.712 CST [72388] LOG:  database system was shut down at 2026-12-17 12:22:02 CST
+2026-12-17 12:22:11.714 CST [72385] LOG:  database system is ready to accept connections
+2026-12-17 12:27:11.716 CST [72386] LOG:  checkpoint starting: time
+2026-12-17 12:28:51.732 CST [72386] LOG:  checkpoint complete: wrote 991 buffers (6.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=99.996 s, sync=0.012 s, total=100.017 s; sync files=310, longest=0.001 s, average=0.001 s; distance=4702 kB, estimate=4702 kB
+2026-12-19 14:12:37.374 CST [94870] ERROR:  type "datetime" does not exist at character 107
+2026-12-19 14:12:37.374 CST [94870] STATEMENT:  CREATE TABLE CTA_Bus_Service_Alerts(ID INT, Alert_Link TEXT, Alert_Type TEXT, Bus_Route TEXT, Notice_Time DATETIME, Change_End_Time DATETIME, Notes TEXT);
+2026-12-19 14:15:13.501 CST [94870] ERROR:  syntax error at or near "." at character 1
+2026-12-19 14:15:13.501 CST [94870] STATEMENT:  .tables
+	CREATE TABLE CTA_Bus_Service_Alerts(ID INT, Alert_Link TEXT, Alert_Type TEXT, Bus_Route TEXT, Notice_Time TIMESTAMP, Change_End_Time TIMESTAMP, Notes TEXT);
+2026-12-19 14:18:10.269 CST [72386] LOG:  checkpoint starting: time
+2026-12-19 14:18:13.644 CST [72386] LOG:  checkpoint complete: wrote 34 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=3.364 s, sync=0.004 s, total=3.377 s; sync files=28, longest=0.001 s, average=0.001 s; distance=138 kB, estimate=4245 kB
+2026-12-19 14:23:10.647 CST [72386] LOG:  checkpoint starting: time
+2026-12-19 14:23:12.184 CST [72386] LOG:  checkpoint complete: wrote 15 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.527 s, sync=0.002 s, total=1.538 s; sync files=5, longest=0.001 s, average=0.001 s; distance=9 kB, estimate=3822 kB
+2026-12-19 14:57:07.467 CST [97484] ERROR:  syntax error at or near "IF" at character 1
+2026-12-19 14:57:07.467 CST [97484] STATEMENT:  IF ARRAY['https://www.transitchicago.com//travel_information/alert_detail.aspx?AlertId=119169','#63 63rd Temporary Westbound Reroute near 63rd/Eberhart','#63 63rd','2026-12-19 14:04:03','TBD','Westbound #63 63rd buses are temporarily rerouted via 63rd, Cottage Grove, 61st, King Drive, 63rd and over normal route, due to an accident near 63rd/Eberhart. Eastbound buses are not affected.'] NOT IN (SELECT Alert_Link FROM CTA_Bus_Service_Alerts) THEN return 1; END IF;
+2026-12-19 14:58:43.760 CST [97627] ERROR:  syntax error at or near "IF" at character 1
+2026-12-19 14:58:43.760 CST [97627] STATEMENT:  IF 'https://www.transitchicago.com//travel_information/alert_detail.aspx?AlertId=119169' NOT IN (SELECT Alert_Link FROM CTA_Bus_Service_Alerts) THEN return 1; END IF;
+2026-12-19 15:02:54.393 CST [97943] ERROR:  syntax error at or near "IF" at character 1
+2026-12-19 15:02:54.393 CST [97943] STATEMENT:  IF 'https://www.transitchicago.com//travel_information/alert_detail.aspx?AlertId=119169' NOT IN (SELECT Alert_Link FROM CTA_Bus_Service_Alerts) THEN RETURN 1; END IF;
+2026-12-19 15:05:29.985 CST [98075] ERROR:  syntax error at or near "IF" at character 14
+2026-12-19 15:05:29.985 CST [98075] STATEMENT:  
+	            IF 'https://www.transitchicago.com//travel_information/alert_detail.aspx?AlertId=119169' NOT IN (SELECT Alert_Link FROM CTA_Bus_Service_Alerts) THEN 
+	                RETURN 1; 
+	            END IF;
+2026-12-19 15:07:33.088 CST [98240] ERROR:  syntax error at or near "IF" at character 20
+2026-12-19 15:07:33.088 CST [98240] STATEMENT:  
+	            BEGIN IF 'https://www.transitchicago.com//travel_information/alert_detail.aspx?AlertId=119169' NOT IN (SELECT Alert_Link FROM CTA_Bus_Service_Alerts) THEN 
+	                RETURN 1; 
+	            END END;
+2026-12-20 15:02:01.350 CST [14489] ERROR:  INSERT has more expressions than target columns at character 323
+2026-12-20 15:02:01.350 CST [14489] STATEMENT:  
+	                    INSERT INTO CTA_Bus_Service_Alerts (ID, Alert_Link, Alert_Type, Bus_Route, Notice_Time, Change_End_Time, Notes)
+	                    VALUES(1, 'https://www.transitchicago.com//travel_information/alert_detail.aspx?AlertId=119123', 'New Schedules in Effect', 'All Bus Routes', '2026-12-20', NULL, 'TBD', 'Beginning Sunday, December 20, updated schedules will go into effect for the following bus routes. The schedules for these routes are receiving updates as part of CTA’s commitment to better meet evolving ridership needs and patterns. Most routes continue to have the same frequency and span of service, but arrival times may change up to a few minutes. Bolded route is part of CTA’s Frequent Network. 3 King Drive 192 U. of Chicago Hospitals Exp #151 Sheridan, Dec 20: Northbound AM morning weekday and Saturday service hours between Clark/Arthur and Union Station will change New timetable brochures will be posted at transitchicago.com. Check Schedules or call 1-888-YOUR-CTA to request a copy. For information on CTA''s Frequent Network at transitchicago.com see Frequent Network.');
+	                    
+2026-12-20 15:09:09.081 CST [15722] FATAL:  database "CTA_Bus_Service_Alerts" does not exist
+2026-12-20 15:10:13.773 CST [72386] LOG:  checkpoint starting: time
+2026-12-20 15:10:14.187 CST [72386] LOG:  checkpoint complete: wrote 5 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.409 s, sync=0.001 s, total=0.418 s; sync files=3, longest=0.001 s, average=0.001 s; distance=19 kB, estimate=3441 kB
+2026-12-20 15:34:09.506 CST [18829] FATAL:  database "cta_bus_service_alerts" does not exist
+2026-12-20 15:35:13.182 CST [72386] LOG:  checkpoint starting: time
+2026-12-20 15:35:13.799 CST [72386] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.610 s, sync=0.001 s, total=0.620 s; sync files=3, longest=0.001 s, average=0.001 s; distance=24 kB, estimate=3100 kB
