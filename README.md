@@ -8,5 +8,6 @@ This repository demonstrates two of Cassia's most recent and substantially compl
   # CTA WebScraping Project: 
   
   A Python-driven web-scraper that scrapes bus delay and rerouting information from the CTA bus system alert website using Gazpacho and BeautifulSoup libraries on weekly basis and store and manage the scraped information in a PostgreSQL database 
+
 [![scraper: gazpacho](https://img.shields.io/badge/scraper-gazpacho-C6422C)](https://github.com/maxhumber/gazpacho)
   
