@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-US">
+    <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Logeion Bibliogrphy Word Frequency List Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='styling_1.css') }}">
+    <link rel="icon" href="data:," />
+  <body>
+    <nav class="main-nav">
+      <h1 class="logeion-header">ΛΟΓΕΙΟΝ</h1>
+    </nav>
+    <img src="{{ url_for('static',filename='360_F_148610552_qbMk5japdSS1psEd9QDiGTXkN2Qogo4N_cropped.jpg') }}" alt="Greek letters inscription" class="responsive">
+    <div class="form-box">
+      <form class="query-form" id="form1" method="POST" action = "/">
+      Please select the author: <select class="author-select" name="author" id="author">
+        <option class="cascading-dropdown-1" value="" selected="selected">Select author<span class="caret">▾</span></option>
+      </select>
+      <br><br>
+      Please select the text: <select class="text-select" name="text" id="text">
+        <option class="cascading-dropdown-2" value="" selected="selected">Please select author first<span class="caret">▾</span></option>
+      </select>
+      <br><br>
+      Please select method of ranking: 
+      <input type="radio" name="rank_method" id="Alphabetical" value="Alphabetical"/>
+      <label for="Alphabetical">Alphabetical Order</label>
+      <input type="radio" name="rank_method" id="Frequency_Text" value="Frequency_Text"/>
+      <label for="Frequency_Text">Frequency in Your Text </label>
+      <input type="radio" name="rank_method" id="Frequency_Corpus" value="Frequency_Corpus"/>
+      <label for="Frequency_Corpus">Frequency in Logeion's Corpus</label>
+      <br><br>
+      <input class="submit-button" type="submit" value="Submit">
+      </form>
+    </div>
+    <script>
+      fetch('./bibliography.json')
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('Network Response Failure');
+          }
+          return response.json();
+        })
+        .then(data => {
+          const bibliography = data
+          const authorArray = bibliography["Authors"];
+          const authorSel = document.getElementById("author");
+          const textSel = document.getElementById("text");
+          const authorLength = authorArray.length;
+          for (var i = 0; i < authorLength; i++) {
+            var author_item = authorArray[i]["Name"];
+            var author_val = authorArray[i]["Abbreviation"]
+            authorSel.options[authorSel.options.length] = new Option(author_item, author_val);
+          }
+          authorSel.addEventListener("change", (event) => {
+            textSel.length = 1;
+            const val = event.target.value; 
+            const texts_collect = bibliography["Text"][val];
+            const textscolLength = texts_collect.length;
+            for (var s = 0; s < textscolLength; s++) {
+              var text_item = texts_collect[s]["work"];
+              var text_val = texts_collect[s]["code"];
+              textSel.options[textSel.options.length] = new Option(text_item, text_val);
+            }
+          })         
+        })
+        .catch(error => {
+          console.error('An issue occurred during the fetch operation:', error);  
+        });
+    </script>
+  </body>
+</html>
