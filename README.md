@@ -1,7 +1,7 @@
 # Cassia Dong's Individual Technical Projects
 This repository demonstrates two of Cassia's most recent and substantially completed technical projects:
 
-  # The automated vocabulary list compilation website:
+  # Automated Vocabulary List Compilation Website:
   
   A web application with HTML- and Javascript-driven front end and Python- and SQLite-driven backend, implemented with Flask-based endpoints to facilitate front-end and back-end communication (the CSS styling sheet is still not fully complete, but an updated and completed CSS styling will be expected to be committed and uploaded around mid-January)
 
